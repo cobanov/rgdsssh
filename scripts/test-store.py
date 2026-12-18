@@ -16,6 +16,8 @@ def test(device, work, cli, catalog, package):
     assert device in app["devices"]
     with zipfile.ZipFile(package) as z:
         version = z.read("rgdsssh/VERSION").decode().strip()
+        icon = z.read("rgdsssh/assets/icon.png")
+        assert icon == (Path(__file__).resolve().parents[1] / "assets/icon.png").read_bytes()
         assert z.testzip() is None
         assert not any(n.startswith("rgdsssh/data/") for n in z.namelist())
         for name in ("rgdsssh", "dbclient"):
@@ -58,7 +60,12 @@ def test(device, work, cli, catalog, package):
     appdir = store / "apps/rgdsssh"
     entry = tiles / "RG DS SSH.sh"
     assert str(appdir / "launch.sh") in entry.read_text()
-    assert (tiles / "images/rgdsssh-icon.png").is_file()
+
+    def check_icon():
+        assert (tiles / "images/rgdsssh-icon.png").read_bytes() == icon
+        assert "./images/rgdsssh-icon.png" in (tiles / "gamelist.xml").read_text()
+
+    check_icon()
     for name in ("launch.sh", "bin/rgdsssh", "bin/dbclient"):
         assert os.access(appdir / name, os.X_OK)
     recent = appdir / "data/ssh-recent"
@@ -70,6 +77,7 @@ def test(device, work, cli, catalog, package):
     assert (appdir / "VERSION").read_text().strip() == "0.0.0"
     shutil.copyfile(package, archive)
     assert "DONE " + version in run("install", "rgdsssh")
+    check_icon()
     assert recent.read_text() == "example@lab\n"
     assert (appdir / "VERSION").read_text().strip() == version
     assert "DONE" in run("remove", "rgdsssh")

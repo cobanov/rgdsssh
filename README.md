@@ -1,4 +1,4 @@
-# RG DS SSH
+# <img src="assets/icon.png" width="40" alt=""> RG DS SSH
 
 Run a remote shell on an Anbernic RG DS or RG DS Plus with BananaOS. The top screen shows an 80 × 25 terminal. The bottom screen is a touch keyboard.
 
@@ -54,7 +54,7 @@ For Linux desktop tests with libvterm 0.3.3 development files installed, run `ma
 To check a release against BananaOS, use the Store manager from `/usr/share/banana/apps/store/rocknixds-store` and a BananaLinux checkout containing the RG DS SSH catalog entry.
 
 ```sh
-python3 scripts/test-store.py /path/to/rocknixds-store /path/to/BananaLinux/store/catalog.json dist/rgdsssh-0.1.0-aarch64.zip
+python3 scripts/test-store.py /path/to/rocknixds-store /path/to/BananaLinux/store/catalog.json dist/rgdsssh-0.1.1-aarch64.zip
 ```
 
 The test uses a temporary card directory and local release metadata. It checks installation, images, a damaged download, an upgrade and removal on both device profiles.
