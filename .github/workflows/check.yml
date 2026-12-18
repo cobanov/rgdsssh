@@ -1,0 +1,14 @@
+name: Check
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  screens:
+    runs-on: ubuntu-latest
+    container: debian:trixie
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          apt-get update
+          apt-get install -y --no-install-recommends build-essential pkg-config libsdl2-dev libsdl2-ttf-dev libvterm-dev fonts-dejavu-core
+          make check
